@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---- build: install locked production dependencies with the runtime PHP ----
-FROM php:8.3-cli-alpine@sha256:8dbeb51c352cf1f70d5d50f3642c9fbed311e914475ea2382f5bc1525bef7bb3 AS build
+FROM php:8.6-cli-alpine@sha256:19c9ad299d11db9b15a2198c1e5aa8345b1907f0ac48731f50cf024d2b64221e AS build
 
 COPY --from=composer:2@sha256:af98f42dfff7c68ba8d53c2164fd9fde1087b7d449514baa38c418b1f6bc4bac /usr/bin/composer /usr/bin/composer
 
@@ -18,7 +18,7 @@ COPY resources ./resources
 RUN composer dump-autoload --no-dev --classmap-authoritative --no-interaction
 
 # ---- runtime: PHP + app only, as non-root ----
-FROM php:8.3-cli-alpine@sha256:8dbeb51c352cf1f70d5d50f3642c9fbed311e914475ea2382f5bc1525bef7bb3
+FROM php:8.6-cli-alpine@sha256:19c9ad299d11db9b15a2198c1e5aa8345b1907f0ac48731f50cf024d2b64221e
 
 RUN apk upgrade --no-cache \
  && addgroup -S app && adduser -S -G app app
